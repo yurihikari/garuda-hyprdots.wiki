@@ -91,11 +91,11 @@ Feel free to contribute and make a pull request if you want to add something to 
 ## Keybinds ⌨️
 
 ### Sway
-Please, refer to this file : [Sway Cheatsheet](https://wiki.lightcrimson.com/en/garuda-sway-config/sway-keybinds)
+Please, refer to this file : [Sway Cheatsheet](https://github.com/yurihikari/garuda-sway-config/wiki/Sway-Keybinds)
 Or use Meta+Shift+I to get a keybind sheet directly on your terminal.
 
 ### Hyprland
-Please, refer to this file : [Hyprland Cheatsheet](https://wiki.lightcrimson.com/en/garuda-sway-config/hyprland-keybinds)
+Please, refer to this file : [Hyprland Cheatsheet](https://github.com/yurihikari/garuda-sway-config/wiki/Hyprland-Keybinds)
 Or use Meta+Shift+I to get a keybind sheet directly on your terminal.
 
 ## Waybar 📊
