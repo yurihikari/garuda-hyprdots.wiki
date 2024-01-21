@@ -35,7 +35,7 @@ to avoid any potential graphical issues.
 - hyprland (optional, if you don't want to use it, just remove the hypr folder)
 - mpd
 - mpc
-- sweet-cursor-theme-git
+- catppuccin-cursors-macchiato
 - ttf-font-awesome
 - nerd-fonts (I installed them all by default)
 - hyprpicker
