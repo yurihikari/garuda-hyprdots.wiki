@@ -1,23 +1,28 @@
 # Installation 🔧
+
+> Those dotfiles are optimized for bare metal laptops, if you're using a VM or a desktop, some stuff may not work as expected or at all.
+
 ## Requirements ⚠️
 
 ### Compatibility 💻
 - The dotfiles are compatible only with Arch based systems
+- Optimized for laptops, desktop may partially work and same for the VMs.
 - You can try to install manually the dotfiles on other distros, but some scripts just won't work.
 
 ### Dependencies 
 I use some apps not pre-included in the default Garuda Linux desktop. Please install them before using my dotfiles
 to avoid any potential graphical issues.
-- swaylock-effects (https://github.com/mortie/swaylock-effects)
-- rofi-lbonn-wayland (https://github.com/lbonn/rofi) *using wofi by default on sway*
+- hyprlock-git
+- rofi-wayland (https://github.com/lbonn/rofi) *using wofi by default on sway*
 - waybar
-- neofetch
-- cava
+- fastfetch
+- cava-git
 - foot
 - hyprland (optional, if you don't want to use it, just remove the hypr folder)
 - mpd
 - mpc
-- catppuccin-cursors-macchiato
+- rose-pine-cursor
+- rose-pine-hyprcursor
 - ttf-font-awesome
 - nerd-fonts (I installed them all by default)
 - hyprpicker
@@ -28,14 +33,33 @@ to avoid any potential graphical issues.
 - most
 - pavucontrol
 - swayfx (if you just want sway, comment the swayfx line in the sway/config file)
+- bluez
+- bluez-utils
+- grimblast
+- gpu-screen-recorder
+- btop
+- networkmanager
+- matugen
+- wl-clipboard
+- swww
+- dart-sass
+- brightnessctl
+- gnome-bluetooth-3.0
+- aylurs-gtk-shell
+- micro
+- blueberry
+- kitty
 
-If you want to install them manually :
+
+If you want to install them manually:
 ```bash
-paru -S swaylock-effects rofi-lbonn-wayland waybar neofetch cava foot hyprland-git mpd mpc catppuccin-cursors-macchiato ttf-font-awesome nerd-fonts hyprpicker pipewire wireplumber nwg-launchers mako most pavucontrol swayfx
+paru -S swaylock-effects hyprlock-git rofi-wayland waybar fastfetch cava-git foot hyprland-git mpd mpc rose-pine-cursor rose-pine-hyprcursor ttf-font-awesome nerd-fonts hyprpicker pipewire wireplumber nwg-launchers mako most pavucontrol swayfx bluez bluez-utils grimblast gpu-screen-recorder btop networkmanager matugen wl-clipboard swww dart-sass brightnessctl gnome-bluetooth-3.0 aylurs-gtk-shell micro blueberry kitty
 ```
 
 > The Install script will install the required dependencies for you.
-{.is-info}
+
+> **Before you install anything, if you already have existing configs in the .config directory, make sure to make a backup before proceeding!**
+
 
 
 ## Ctrl+C Ctrl+V 😏
@@ -56,36 +80,15 @@ Reboot and enjoy.
 
 ## Install Script ✈️
 **Disclaimer** : This was only tested on fresh Garuda Linux Sway installs and EndeavorOs using community sway edition. I am not responsible for any damage the script may cause, even though it's unlikely.
-Run the **install.sh** script located at the root of the repository directory to install the dotfiles and its dependencies.
+Run the `install.sh` script located at the root of the repository directory to install the dotfiles and its dependencies.
 
 ```bash
-git clone https://github.com/yurihikari/garuda-sway-config.git
-cd ./garuda-sway-config
+git clone https://github.com/yurihikari/garuda-hyprdots.git
+cd ./garuda-hyprdots
 ./install.sh
 # You'll have some interactions sometime, it's not fully automatized
 ```
 
 Reboot and enjoy.
 
-This will work assuming you already have a working Desktop Environment. If you don't, make sure you install Sway/Hyprland first using official methods. I'll probably make a script to install Sway/Hyprland and the dotfiles on barebones Arch Linux Distro based installs later if I have the time.
-
 Feel free to contribute and make a pull request if you want to add something to the script, or create your own script.
-
-## Post Install
-There may be some issues after the install, like the audio icon in the bar not appearing and the temperature.
-
-**For the audio** : Make sure pipewire and wireplumber are installed and running, either as a service or in the background by launching them. You can edit the startup script in the `hypr/scripts` folder and add the line `wireplumber &` if necessary (pipewire is already written in it).
-
-**For the temperature** : We get the temperature from hwmon. You need to locate the temp1_input somewhere in the `/sys/class/hwmon/...` and put the correct value in both backgroundless and background config of the waybar for both Hyprland and Sway (`hypr/waybar/config` and `hypr/waybar/config-background` for example) :
-```json
-"temperature": {
-    // "thermal-zone": 2,
-    "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input", // << Change the path here
-    "critical-threshold": 80,
-    // "format-critical": "{temperatureC}°C ",
-    "format": "  {temperatureC}°C"
-}
-```
-In my current laptop, the path is as above but on another laptop like a Dell Inspirion 2in1 I have, the path is `/sys/class/hwmon/hwmon2/temp1_input`. Take that as a hint.
-
-**For the brightness** : As of now, if you use a desktop with a monitor, it won't appear no matter what (if it does, lucky you?). I only support laptops for now.
